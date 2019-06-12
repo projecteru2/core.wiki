@@ -1,0 +1,25 @@
+## Core API Definition
+
+Base on version 19.07.01. Before this version, Eru does not guarantee backward compatibility. After that, Eru will ensure backward compatibility as much as possible, and incompatible params will be specially marked here.
+
+#### [Pod](https://github.com/projecteru2/core/blob/master/rpc/gen/core.proto#L65)
+
+* Pod without ```favor``` now.
+
+#### [AddPodOptions](https://github.com/projecteru2/core/blob/master/rpc/gen/core.proto#L180)
+
+* No need to set ```favor``` when add a pod.
+
+#### [DeployOptions](https://github.com/projecteru2/core/blob/master/rpc/gen/core.proto#L282)
+
+* ```softlimit``` rename to ```soft_limit```
+* add ```cpu_bind```
+
+#### [ReallocOptions](https://github.com/projecteru2/core/blob/master/rpc/gen/core.proto#L174)
+
+* ```mem``` rename to ```memory```
+
+#### [PodResource](https://github.com/projecteru2/core/blob/master/rpc/gen/core.proto#L74)
+
+* ```diff``` rename to ```verifications```
+* ```detail``` rename to ```details```
