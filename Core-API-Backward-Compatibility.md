@@ -21,5 +21,7 @@ Base on version 19.07.01. Before this version, Eru does not guarantee backward c
 
 #### [PodResource](https://github.com/projecteru2/core/blob/master/rpc/gen/core.proto#L74)
 
+* ```cpu``` rename to ```cpu_percents```
+* ```mem``` rename to ```memory_percents```
 * ```diff``` rename to ```verifications```
 * ```detail``` rename to ```details```
