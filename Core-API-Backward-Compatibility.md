@@ -1,8 +1,6 @@
-## Core API Definition
+Before version 19.07.01, Eru does not guarantee backward compatibility. After that, Eru will ensure backward compatibility as much as possible, and incompatible APIs change will be specially marked here.
 
-Before version 19.07.01, Eru does not guarantee backward compatibility. After that, Eru will ensure backward compatibility as much as possible, and incompatible params will be specially marked here.
-
-You can [visit](https://github.com/projecteru2/core/blob/master/VERSION) here to check version
+You can [visit](https://github.com/projecteru2/core/blob/master/VERSION) here to check version.
 
 ### Not backward compatibility to old versions
 
