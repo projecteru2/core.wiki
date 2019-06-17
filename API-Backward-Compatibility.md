@@ -2,7 +2,13 @@ Before version 19.07.01, Eru does not guarantee backward compatibility. After th
 
 You can [visit](https://github.com/projecteru2/core/blob/master/VERSION) here to check version.
 
-### Not backward compatibility to old versions
+### Compare 19.07.05 - 19.07.01
+
+### [RemoveNode](https://github.com/projecteru2/core/blob/master/rpc/gen/core.proto#L13)
+
+* Return ```Empty``` now.
+
+### Compare 19.07.01 - old versions
 
 #### [Pod](https://github.com/projecteru2/core/blob/master/rpc/gen/core.proto#L65)
 
