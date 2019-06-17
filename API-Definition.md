@@ -1,7 +1,6 @@
 ## Core GRPC API definition
 <a name="top"></a>
 
-- [CoreRPC](#pb.CoreRPC)
 - [rpc/gen/core.proto](#rpc/gen/core.proto)
     - [AddNodeOptions](#pb.AddNodeOptions)
     - [AddNodeOptions.LabelsEntry](#pb.AddNodeOptions.LabelsEntry)
@@ -95,14 +94,22 @@
     - [SendMessage](#pb.SendMessage)
     - [SendOptions](#pb.SendOptions)
     - [SendOptions.DataEntry](#pb.SendOptions.DataEntry)
-
+  
+  
+  
+    - [CoreRPC](#pb.CoreRPC)
+  
 
 - [Scalar Value Types](#scalar-value-types)
+
+
 
 <a name="rpc/gen/core.proto"></a>
 <p align="right"><a href="#top">Top</a></p>
 
 ## rpc/gen/core.proto
+
+
 
 <a name="pb.AddNodeOptions"></a>
 
@@ -1711,7 +1718,7 @@
 | GetPod | [GetPodOptions](#pb.GetPodOptions) | [Pod](#pb.Pod) |  |
 | GetPodResource | [GetPodOptions](#pb.GetPodOptions) | [PodResource](#pb.PodResource) |  |
 | AddNode | [AddNodeOptions](#pb.AddNodeOptions) | [Node](#pb.Node) |  |
-| RemoveNode | [RemoveNodeOptions](#pb.RemoveNodeOptions) | [Pod](#pb.Pod) |  |
+| RemoveNode | [RemoveNodeOptions](#pb.RemoveNodeOptions) | [Empty](#pb.Empty) |  |
 | SetNodeAvailable | [NodeAvailable](#pb.NodeAvailable) | [Node](#pb.Node) |  |
 | GetNode | [GetNodeOptions](#pb.GetNodeOptions) | [Node](#pb.Node) |  |
 | GetNodeResource | [GetNodeOptions](#pb.GetNodeOptions) | [NodeResource](#pb.NodeResource) |  |
