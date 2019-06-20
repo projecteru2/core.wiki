@@ -1,6 +1,8 @@
 ## Core GRPC API definition
 <a name="top"></a>
 
+## Table of Contents
+
 - [rpc/gen/core.proto](#rpc/gen/core.proto)
     - [AddNodeOptions](#pb.AddNodeOptions)
     - [AddNodeOptions.LabelsEntry](#pb.AddNodeOptions.LabelsEntry)
@@ -59,6 +61,7 @@
     - [ListNodesOptions](#pb.ListNodesOptions)
     - [LogOptions](#pb.LogOptions)
     - [LogOptions.ConfigEntry](#pb.LogOptions.ConfigEntry)
+    - [LogStreamMessage](#pb.LogStreamMessage)
     - [Network](#pb.Network)
     - [Networks](#pb.Networks)
     - [Node](#pb.Node)
@@ -75,6 +78,7 @@
     - [PodResource.CpuPercentsEntry](#pb.PodResource.CpuPercentsEntry)
     - [PodResource.DetailsEntry](#pb.PodResource.DetailsEntry)
     - [PodResource.MemoryPercentsEntry](#pb.PodResource.MemoryPercentsEntry)
+    - [PodResource.StoragePercentsEntry](#pb.PodResource.StoragePercentsEntry)
     - [PodResource.VerificationsEntry](#pb.PodResource.VerificationsEntry)
     - [Pods](#pb.Pods)
     - [ReallocOptions](#pb.ReallocOptions)
@@ -131,6 +135,7 @@
 | labels | [AddNodeOptions.LabelsEntry](#pb.AddNodeOptions.LabelsEntry) | repeated |  |
 | numa | [AddNodeOptions.NumaEntry](#pb.AddNodeOptions.NumaEntry) | repeated |  |
 | numa_memory | [AddNodeOptions.NumaMemoryEntry](#pb.AddNodeOptions.NumaMemoryEntry) | repeated |  |
+| storage | [int64](#int64) |  |  |
 
 
 
@@ -220,6 +225,7 @@
 | labels | [Build.LabelsEntry](#pb.Build.LabelsEntry) | repeated |  |
 | artifacts | [Build.ArtifactsEntry](#pb.Build.ArtifactsEntry) | repeated |  |
 | cache | [Build.CacheEntry](#pb.Build.CacheEntry) | repeated |  |
+| stop_signal | [string](#string) |  |  |
 
 
 
@@ -436,6 +442,7 @@
 | inspect | [bytes](#bytes) |  |  |
 | status_data | [bytes](#bytes) |  |  |
 | verification | [bool](#bool) |  |  |
+| storage | [int64](#int64) |  |  |
 
 
 
@@ -672,6 +679,7 @@
 | memory | [int64](#int64) |  |  |
 | publish | [CreateContainerMessage.PublishEntry](#pb.CreateContainerMessage.PublishEntry) | repeated |  |
 | hook | [bytes](#bytes) |  |  |
+| storage | [int64](#int64) |  |  |
 
 
 
@@ -743,6 +751,7 @@
 | soft_limit | [bool](#bool) |  |  |
 | nodes_limit | [int32](#int32) |  |  |
 | cpu_bind | [bool](#bool) |  |  |
+| storage | [int64](#int64) |  |  |
 
 
 
@@ -1111,6 +1120,23 @@
 
 
 
+<a name="pb.LogStreamMessage"></a>
+
+### LogStreamMessage
+
+
+
+| Field | Type | Label | Description |
+| ----- | ---- | ----- | ----------- |
+| id | [string](#string) |  |  |
+| error | [string](#string) |  |  |
+| data | [bytes](#bytes) |  |  |
+
+
+
+
+
+
 <a name="pb.Network"></a>
 
 ### Network
@@ -1164,6 +1190,9 @@
 | info | [string](#string) |  |  |
 | numa | [Node.NumaEntry](#pb.Node.NumaEntry) | repeated |  |
 | numa_memory | [Node.NumaMemoryEntry](#pb.Node.NumaMemoryEntry) | repeated |  |
+| storage | [int64](#int64) |  |  |
+| storage_used | [int64](#int64) |  |  |
+| init_storage | [int64](#int64) |  |  |
 
 
 
@@ -1280,6 +1309,7 @@
 | memory_percent | [double](#double) |  |  |
 | verification | [bool](#bool) |  |  |
 | details | [string](#string) | repeated |  |
+| storage_percent | [double](#double) |  |  |
 
 
 
@@ -1330,6 +1360,7 @@
 | memory_percents | [PodResource.MemoryPercentsEntry](#pb.PodResource.MemoryPercentsEntry) | repeated |  |
 | verifications | [PodResource.VerificationsEntry](#pb.PodResource.VerificationsEntry) | repeated |  |
 | details | [PodResource.DetailsEntry](#pb.PodResource.DetailsEntry) | repeated |  |
+| storage_percents | [PodResource.StoragePercentsEntry](#pb.PodResource.StoragePercentsEntry) | repeated |  |
 
 
 
@@ -1371,6 +1402,22 @@
 <a name="pb.PodResource.MemoryPercentsEntry"></a>
 
 ### PodResource.MemoryPercentsEntry
+
+
+
+| Field | Type | Label | Description |
+| ----- | ---- | ----- | ----------- |
+| key | [string](#string) |  |  |
+| value | [double](#double) |  |  |
+
+
+
+
+
+
+<a name="pb.PodResource.StoragePercentsEntry"></a>
+
+### PodResource.StoragePercentsEntry
 
 
 
@@ -1660,7 +1707,7 @@
 | ----- | ---- | ----- | ----------- |
 | id | [string](#string) |  |  |
 | path | [string](#string) |  |  |
-| err | [string](#string) |  |  |
+| error | [string](#string) |  |  |
 
 
 
@@ -1743,6 +1790,7 @@
 | DissociateContainer | [DissociateContainerOptions](#pb.DissociateContainerOptions) | [DissociateContainerMessage](#pb.DissociateContainerMessage) stream |  |
 | ControlContainer | [ControlContainerOptions](#pb.ControlContainerOptions) | [ControlContainerMessage](#pb.ControlContainerMessage) stream |  |
 | ReallocResource | [ReallocOptions](#pb.ReallocOptions) | [ReallocResourceMessage](#pb.ReallocResourceMessage) stream |  |
+| LogStream | [ContainerID](#pb.ContainerID) | [LogStreamMessage](#pb.LogStreamMessage) stream |  |
 
  
 
