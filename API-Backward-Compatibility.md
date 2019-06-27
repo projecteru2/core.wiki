@@ -2,6 +2,14 @@ Before version 19.07.01, Eru does not guarantee backward compatibility. After th
 
 You can [visit](https://github.com/projecteru2/core/blob/master/VERSION) here to check version.
 
+### After 19.07.08
+
+#### [ReplaceOptions](https://github.com/projecteru2/core/blob/master/rpc/gen/core.proto#L326)
+
+* no more ```Force```
+
+use [```DeployOptions.IgnoreHook```](https://github.com/projecteru2/core/blob/master/rpc/gen/core.proto#L322) instead
+
 ### After 19.07.07
 
 #### [Send](https://github.com/projecteru2/core/blob/master/rpc/gen/core.proto#L27)
