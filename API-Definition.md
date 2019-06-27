@@ -588,6 +588,7 @@
 | ----- | ---- | ----- | ----------- |
 | ids | [string](#string) | repeated |  |
 | type | [string](#string) |  |  |
+| force | [bool](#bool) |  |  |
 
 
 
@@ -751,7 +752,8 @@
 | soft_limit | [bool](#bool) |  |  |
 | nodes_limit | [int32](#int32) |  |  |
 | cpu_bind | [bool](#bool) |  |  |
-| storage | [int64](#int64) |  |  |
+| ignore_hook | [bool](#bool) |  |  |
+| after_create | [string](#string) | repeated |  |
 
 
 
@@ -1622,11 +1624,10 @@
 | Field | Type | Label | Description |
 | ----- | ---- | ----- | ----------- |
 | deployOpt | [DeployOptions](#pb.DeployOptions) |  |  |
-| force | [bool](#bool) |  |  |
+| networkinherit | [bool](#bool) |  |  |
 | filter_labels | [ReplaceOptions.FilterLabelsEntry](#pb.ReplaceOptions.FilterLabelsEntry) | repeated |  |
 | copy | [ReplaceOptions.CopyEntry](#pb.ReplaceOptions.CopyEntry) | repeated |  |
 | ids | [string](#string) | repeated |  |
-| networkinherit | [bool](#bool) |  |  |
 
 
 
