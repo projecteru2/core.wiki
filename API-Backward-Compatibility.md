@@ -4,7 +4,7 @@ You can [visit](https://github.com/projecteru2/core/blob/master/VERSION) here to
 
 ### 19.07.10
 
-#### [SetNode](https://github.com/projecteru2/core/blob/master/rpc/gen/core.proto#L14) instead
+#### [SetNode](https://github.com/projecteru2/core/blob/master/rpc/gen/core.proto#L14)
 
 * no more ```SetNodeAvailable```
 
