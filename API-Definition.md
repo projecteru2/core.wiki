@@ -2,7 +2,6 @@
 <a name="top"></a>
 
 ## Table of Contents
-
 - [rpc/gen/core.proto](#rpc/gen/core.proto)
     - [AddNodeOptions](#pb.AddNodeOptions)
     - [AddNodeOptions.LabelsEntry](#pb.AddNodeOptions.LabelsEntry)
@@ -98,6 +97,11 @@
     - [SendMessage](#pb.SendMessage)
     - [SendOptions](#pb.SendOptions)
     - [SendOptions.DataEntry](#pb.SendOptions.DataEntry)
+    - [SetNodeOptions](#pb.SetNodeOptions)
+    - [SetNodeOptions.DeltaCpuEntry](#pb.SetNodeOptions.DeltaCpuEntry)
+    - [SetNodeOptions.DeltaNumaMemoryEntry](#pb.SetNodeOptions.DeltaNumaMemoryEntry)
+    - [SetNodeOptions.LabelsEntry](#pb.SetNodeOptions.LabelsEntry)
+    - [SetNodeOptions.NumaEntry](#pb.SetNodeOptions.NumaEntry)
   
   
   
@@ -510,6 +514,7 @@
 | entrypoint | [string](#string) |  |  |
 | nodename | [string](#string) |  |  |
 | data | [bytes](#bytes) |  |  |
+| ttl | [int64](#int64) |  |  |
 
 
 
@@ -1291,7 +1296,6 @@
 | ----- | ---- | ----- | ----------- |
 | nodename | [string](#string) |  |  |
 | podname | [string](#string) |  |  |
-| available | [bool](#bool) |  |  |
 
 
 
@@ -1746,6 +1750,93 @@
 
 
 
+
+<a name="pb.SetNodeOptions"></a>
+
+### SetNodeOptions
+
+
+
+| Field | Type | Label | Description |
+| ----- | ---- | ----- | ----------- |
+| nodename | [string](#string) |  |  |
+| podname | [string](#string) |  |  |
+| status | [int32](#int32) |  |  |
+| delta_cpu | [SetNodeOptions.DeltaCpuEntry](#pb.SetNodeOptions.DeltaCpuEntry) | repeated |  |
+| delta_memory | [int64](#int64) |  |  |
+| delta_storage | [int64](#int64) |  |  |
+| delta_numa_memory | [SetNodeOptions.DeltaNumaMemoryEntry](#pb.SetNodeOptions.DeltaNumaMemoryEntry) | repeated |  |
+| numa | [SetNodeOptions.NumaEntry](#pb.SetNodeOptions.NumaEntry) | repeated |  |
+| labels | [SetNodeOptions.LabelsEntry](#pb.SetNodeOptions.LabelsEntry) | repeated |  |
+
+
+
+
+
+
+<a name="pb.SetNodeOptions.DeltaCpuEntry"></a>
+
+### SetNodeOptions.DeltaCpuEntry
+
+
+
+| Field | Type | Label | Description |
+| ----- | ---- | ----- | ----------- |
+| key | [string](#string) |  |  |
+| value | [int32](#int32) |  |  |
+
+
+
+
+
+
+<a name="pb.SetNodeOptions.DeltaNumaMemoryEntry"></a>
+
+### SetNodeOptions.DeltaNumaMemoryEntry
+
+
+
+| Field | Type | Label | Description |
+| ----- | ---- | ----- | ----------- |
+| key | [string](#string) |  |  |
+| value | [int64](#int64) |  |  |
+
+
+
+
+
+
+<a name="pb.SetNodeOptions.LabelsEntry"></a>
+
+### SetNodeOptions.LabelsEntry
+
+
+
+| Field | Type | Label | Description |
+| ----- | ---- | ----- | ----------- |
+| key | [string](#string) |  |  |
+| value | [string](#string) |  |  |
+
+
+
+
+
+
+<a name="pb.SetNodeOptions.NumaEntry"></a>
+
+### SetNodeOptions.NumaEntry
+
+
+
+| Field | Type | Label | Description |
+| ----- | ---- | ----- | ----------- |
+| key | [string](#string) |  |  |
+| value | [string](#string) |  |  |
+
+
+
+
+
  
 
  
@@ -1767,7 +1858,7 @@
 | GetPodResource | [GetPodOptions](#pb.GetPodOptions) | [PodResource](#pb.PodResource) |  |
 | AddNode | [AddNodeOptions](#pb.AddNodeOptions) | [Node](#pb.Node) |  |
 | RemoveNode | [RemoveNodeOptions](#pb.RemoveNodeOptions) | [Empty](#pb.Empty) |  |
-| SetNodeAvailable | [NodeAvailable](#pb.NodeAvailable) | [Node](#pb.Node) |  |
+| SetNode | [SetNodeOptions](#pb.SetNodeOptions) | [Node](#pb.Node) |  |
 | GetNode | [GetNodeOptions](#pb.GetNodeOptions) | [Node](#pb.Node) |  |
 | GetNodeResource | [GetNodeOptions](#pb.GetNodeOptions) | [NodeResource](#pb.NodeResource) |  |
 | GetContainer | [ContainerID](#pb.ContainerID) | [Container](#pb.Container) |  |
@@ -1775,8 +1866,8 @@
 | GetNodeByName | [GetNodeOptions](#pb.GetNodeOptions) | [Node](#pb.Node) |  |
 | ListPodNodes | [ListNodesOptions](#pb.ListNodesOptions) | [Nodes](#pb.Nodes) |  |
 | ListNetworks | [ListNetworkOptions](#pb.ListNetworkOptions) | [Networks](#pb.Networks) |  |
-| ListContainers | [ListContainersOptions](#pb.ListContainersOptions) | [Containers](#pb.Containers) |  |
 | ListNodeContainers | [GetNodeOptions](#pb.GetNodeOptions) | [Containers](#pb.Containers) |  |
+| ListContainers | [ListContainersOptions](#pb.ListContainersOptions) | [Container](#pb.Container) stream |  |
 | ContainerDeployed | [ContainerDeployedOptions](#pb.ContainerDeployedOptions) | [Empty](#pb.Empty) |  |
 | Copy | [CopyOptions](#pb.CopyOptions) | [CopyMessage](#pb.CopyMessage) stream |  |
 | Send | [SendOptions](#pb.SendOptions) | [SendMessage](#pb.SendMessage) stream |  |
