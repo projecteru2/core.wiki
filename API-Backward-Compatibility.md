@@ -2,6 +2,12 @@ Before version 19.07.01, Eru does not guarantee backward compatibility. After th
 
 You can [visit](https://github.com/projecteru2/core/blob/master/VERSION) here to check version.
 
+### 19.07.11
+
+#### [ListContainers](https://github.com/projecteru2/core/blob/master/rpc/gen/core.proto#L23)
+
+* ListContainers API now is a streaming API.
+
 ### 19.07.10
 
 #### [SetNode](https://github.com/projecteru2/core/blob/master/rpc/gen/core.proto#L14)
