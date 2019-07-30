@@ -2,6 +2,7 @@
 <a name="top"></a>
 
 ## Table of Contents
+
 - [rpc/gen/core.proto](#rpc/gen/core.proto)
     - [AddNodeOptions](#pb.AddNodeOptions)
     - [AddNodeOptions.LabelsEntry](#pb.AddNodeOptions.LabelsEntry)
@@ -50,6 +51,8 @@
     - [EntrypointOptions](#pb.EntrypointOptions)
     - [EntrypointOptions.SysctlsEntry](#pb.EntrypointOptions.SysctlsEntry)
     - [ErrorDetail](#pb.ErrorDetail)
+    - [ExecuteContainerMessage](#pb.ExecuteContainerMessage)
+    - [ExecuteContainerOptions](#pb.ExecuteContainerOptions)
     - [GetNodeOptions](#pb.GetNodeOptions)
     - [GetPodOptions](#pb.GetPodOptions)
     - [HealthCheckOptions](#pb.HealthCheckOptions)
@@ -443,10 +446,8 @@
 | labels | [Container.LabelsEntry](#pb.Container.LabelsEntry) | repeated |  |
 | publish | [Container.PublishEntry](#pb.Container.PublishEntry) | repeated |  |
 | image | [string](#string) |  |  |
-| inspect | [bytes](#bytes) |  |  |
-| status_data | [bytes](#bytes) |  |  |
-| verification | [bool](#bool) |  |  |
 | storage | [int64](#int64) |  |  |
+| status_data | [bytes](#bytes) |  |  |
 
 
 
@@ -963,6 +964,42 @@
 
 
 
+<a name="pb.ExecuteContainerMessage"></a>
+
+### ExecuteContainerMessage
+
+
+
+| Field | Type | Label | Description |
+| ----- | ---- | ----- | ----------- |
+| container_id | [string](#string) |  |  |
+| data | [bytes](#bytes) |  |  |
+
+
+
+
+
+
+<a name="pb.ExecuteContainerOptions"></a>
+
+### ExecuteContainerOptions
+
+
+
+| Field | Type | Label | Description |
+| ----- | ---- | ----- | ----------- |
+| container_id | [string](#string) |  |  |
+| commands | [string](#string) | repeated |  |
+| envs | [string](#string) | repeated |  |
+| workdir | [string](#string) |  |  |
+| open_stdin | [bool](#bool) |  |  |
+| repl_cmd | [bytes](#bytes) |  |  |
+
+
+
+
+
+
 <a name="pb.GetNodeOptions"></a>
 
 ### GetNodeOptions
@@ -1041,6 +1078,7 @@
 | entrypoint | [string](#string) |  |  |
 | nodename | [string](#string) |  |  |
 | labels | [ListContainersOptions.LabelsEntry](#pb.ListContainersOptions.LabelsEntry) | repeated |  |
+| limit | [int64](#int64) |  |  |
 
 
 
@@ -1881,6 +1919,7 @@
 | RemoveContainer | [RemoveContainerOptions](#pb.RemoveContainerOptions) | [RemoveContainerMessage](#pb.RemoveContainerMessage) stream |  |
 | DissociateContainer | [DissociateContainerOptions](#pb.DissociateContainerOptions) | [DissociateContainerMessage](#pb.DissociateContainerMessage) stream |  |
 | ControlContainer | [ControlContainerOptions](#pb.ControlContainerOptions) | [ControlContainerMessage](#pb.ControlContainerMessage) stream |  |
+| ExecuteContainer | [ExecuteContainerOptions](#pb.ExecuteContainerOptions) | [ExecuteContainerMessage](#pb.ExecuteContainerMessage) stream |  |
 | ReallocResource | [ReallocOptions](#pb.ReallocOptions) | [ReallocResourceMessage](#pb.ReallocResourceMessage) stream |  |
 | LogStream | [ContainerID](#pb.ContainerID) | [LogStreamMessage](#pb.LogStreamMessage) stream |  |
 
