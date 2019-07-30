@@ -2,6 +2,14 @@ Before version 19.07.01, Eru does not guarantee backward compatibility. After th
 
 You can [visit](https://github.com/projecteru2/core/blob/master/VERSION) here to check version.
 
+### 19.07.13
+
+#### [Container](https://github.com/projecteru2/core/blob/master/rpc/gen/core.proto#L152)
+
+* no more ```inspect```
+* no more ```verification```
+* ```storage``` become id 12
+
 ### 19.07.11
 
 #### [ListContainers](https://github.com/projecteru2/core/blob/master/rpc/gen/core.proto#L23)
