@@ -9,6 +9,7 @@
     - [AddNodeOptions.NumaEntry](#pb.AddNodeOptions.NumaEntry)
     - [AddNodeOptions.NumaMemoryEntry](#pb.AddNodeOptions.NumaMemoryEntry)
     - [AddPodOptions](#pb.AddPodOptions)
+    - [AttachContainerMessage](#pb.AttachContainerMessage)
     - [Build](#pb.Build)
     - [Build.ArgsEntry](#pb.Build.ArgsEntry)
     - [Build.ArtifactsEntry](#pb.Build.ArtifactsEntry)
@@ -51,7 +52,6 @@
     - [EntrypointOptions](#pb.EntrypointOptions)
     - [EntrypointOptions.SysctlsEntry](#pb.EntrypointOptions.SysctlsEntry)
     - [ErrorDetail](#pb.ErrorDetail)
-    - [ExecuteContainerMessage](#pb.ExecuteContainerMessage)
     - [ExecuteContainerOptions](#pb.ExecuteContainerOptions)
     - [GetNodeOptions](#pb.GetNodeOptions)
     - [GetPodOptions](#pb.GetPodOptions)
@@ -95,7 +95,6 @@
     - [ReplaceOptions](#pb.ReplaceOptions)
     - [ReplaceOptions.CopyEntry](#pb.ReplaceOptions.CopyEntry)
     - [ReplaceOptions.FilterLabelsEntry](#pb.ReplaceOptions.FilterLabelsEntry)
-    - [RunAndWaitMessage](#pb.RunAndWaitMessage)
     - [RunAndWaitOptions](#pb.RunAndWaitOptions)
     - [SendMessage](#pb.SendMessage)
     - [SendOptions](#pb.SendOptions)
@@ -207,6 +206,22 @@
 | ----- | ---- | ----- | ----------- |
 | name | [string](#string) |  |  |
 | desc | [string](#string) |  |  |
+
+
+
+
+
+
+<a name="pb.AttachContainerMessage"></a>
+
+### AttachContainerMessage
+
+
+
+| Field | Type | Label | Description |
+| ----- | ---- | ----- | ----------- |
+| container_id | [string](#string) |  |  |
+| data | [bytes](#bytes) |  |  |
 
 
 
@@ -515,7 +530,6 @@
 | entrypoint | [string](#string) |  |  |
 | nodename | [string](#string) |  |  |
 | data | [bytes](#bytes) |  |  |
-| ttl | [int64](#int64) |  |  |
 
 
 
@@ -760,6 +774,8 @@
 | cpu_bind | [bool](#bool) |  |  |
 | ignore_hook | [bool](#bool) |  |  |
 | after_create | [string](#string) | repeated |  |
+| raw_args | [bytes](#bytes) |  |  |
+| storage | [int64](#int64) |  |  |
 
 
 
@@ -958,22 +974,6 @@
 | ----- | ---- | ----- | ----------- |
 | code | [int64](#int64) |  |  |
 | message | [string](#string) |  |  |
-
-
-
-
-
-
-<a name="pb.ExecuteContainerMessage"></a>
-
-### ExecuteContainerMessage
-
-
-
-| Field | Type | Label | Description |
-| ----- | ---- | ----- | ----------- |
-| container_id | [string](#string) |  |  |
-| data | [bytes](#bytes) |  |  |
 
 
 
@@ -1708,22 +1708,6 @@
 
 
 
-<a name="pb.RunAndWaitMessage"></a>
-
-### RunAndWaitMessage
-
-
-
-| Field | Type | Label | Description |
-| ----- | ---- | ----- | ----------- |
-| container_id | [string](#string) |  |  |
-| data | [bytes](#bytes) |  |  |
-
-
-
-
-
-
 <a name="pb.RunAndWaitOptions"></a>
 
 ### RunAndWaitOptions
@@ -1732,8 +1716,10 @@
 
 | Field | Type | Label | Description |
 | ----- | ---- | ----- | ----------- |
-| DeployOptions | [DeployOptions](#pb.DeployOptions) |  |  |
-| Cmd | [bytes](#bytes) |  |  |
+| deploy_options | [DeployOptions](#pb.DeployOptions) |  |  |
+| cmd | [bytes](#bytes) |  |  |
+| async | [bool](#bool) |  |  |
+| async_timeout | [int32](#int32) |  |  |
 
 
 
@@ -1913,13 +1899,13 @@
 | CacheImage | [CacheImageOptions](#pb.CacheImageOptions) | [CacheImageMessage](#pb.CacheImageMessage) stream |  |
 | RemoveImage | [RemoveImageOptions](#pb.RemoveImageOptions) | [RemoveImageMessage](#pb.RemoveImageMessage) stream |  |
 | DeployStatus | [DeployStatusOptions](#pb.DeployStatusOptions) | [DeployStatusMessage](#pb.DeployStatusMessage) stream |  |
-| RunAndWait | [RunAndWaitOptions](#pb.RunAndWaitOptions) stream | [RunAndWaitMessage](#pb.RunAndWaitMessage) stream |  |
+| RunAndWait | [RunAndWaitOptions](#pb.RunAndWaitOptions) stream | [AttachContainerMessage](#pb.AttachContainerMessage) stream |  |
 | CreateContainer | [DeployOptions](#pb.DeployOptions) | [CreateContainerMessage](#pb.CreateContainerMessage) stream |  |
 | ReplaceContainer | [ReplaceOptions](#pb.ReplaceOptions) | [ReplaceContainerMessage](#pb.ReplaceContainerMessage) stream |  |
 | RemoveContainer | [RemoveContainerOptions](#pb.RemoveContainerOptions) | [RemoveContainerMessage](#pb.RemoveContainerMessage) stream |  |
 | DissociateContainer | [DissociateContainerOptions](#pb.DissociateContainerOptions) | [DissociateContainerMessage](#pb.DissociateContainerMessage) stream |  |
 | ControlContainer | [ControlContainerOptions](#pb.ControlContainerOptions) | [ControlContainerMessage](#pb.ControlContainerMessage) stream |  |
-| ExecuteContainer | [ExecuteContainerOptions](#pb.ExecuteContainerOptions) | [ExecuteContainerMessage](#pb.ExecuteContainerMessage) stream |  |
+| ExecuteContainer | [ExecuteContainerOptions](#pb.ExecuteContainerOptions) stream | [AttachContainerMessage](#pb.AttachContainerMessage) stream |  |
 | ReallocResource | [ReallocOptions](#pb.ReallocOptions) | [ReallocResourceMessage](#pb.ReallocResourceMessage) stream |  |
 | LogStream | [ContainerID](#pb.ContainerID) | [LogStreamMessage](#pb.LogStreamMessage) stream |  |
 
