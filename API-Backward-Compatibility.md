@@ -4,7 +4,7 @@ You can [visit](https://github.com/projecteru2/core/blob/master/VERSION) here to
 
 ### 19.11.01
 
-no more `ContainerDeployed` API, refactor all status API
+no more `ContainerDeployed` API, refactor all status APIs.
 
 ### 19.09.01
 
