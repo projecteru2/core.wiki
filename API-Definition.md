@@ -26,10 +26,15 @@
     - [Container.CpuEntry](#pb.Container.CpuEntry)
     - [Container.LabelsEntry](#pb.Container.LabelsEntry)
     - [Container.PublishEntry](#pb.Container.PublishEntry)
-    - [ContainerDeployedOptions](#pb.ContainerDeployedOptions)
     - [ContainerID](#pb.ContainerID)
     - [ContainerIDs](#pb.ContainerIDs)
+    - [ContainerStatus](#pb.ContainerStatus)
+    - [ContainerStatus.NetworksEntry](#pb.ContainerStatus.NetworksEntry)
+    - [ContainerStatusStreamMessage](#pb.ContainerStatusStreamMessage)
+    - [ContainerStatusStreamOptions](#pb.ContainerStatusStreamOptions)
+    - [ContainerStatusStreamOptions.LabelsEntry](#pb.ContainerStatusStreamOptions.LabelsEntry)
     - [Containers](#pb.Containers)
+    - [ContainersStatus](#pb.ContainersStatus)
     - [ControlContainerMessage](#pb.ControlContainerMessage)
     - [ControlContainerOptions](#pb.ControlContainerOptions)
     - [CopyMessage](#pb.CopyMessage)
@@ -44,8 +49,6 @@
     - [DeployOptions.LabelsEntry](#pb.DeployOptions.LabelsEntry)
     - [DeployOptions.NetworksEntry](#pb.DeployOptions.NetworksEntry)
     - [DeployOptions.NodelabelsEntry](#pb.DeployOptions.NodelabelsEntry)
-    - [DeployStatusMessage](#pb.DeployStatusMessage)
-    - [DeployStatusOptions](#pb.DeployStatusOptions)
     - [DissociateContainerMessage](#pb.DissociateContainerMessage)
     - [DissociateContainerOptions](#pb.DissociateContainerOptions)
     - [Empty](#pb.Empty)
@@ -99,6 +102,7 @@
     - [SendMessage](#pb.SendMessage)
     - [SendOptions](#pb.SendOptions)
     - [SendOptions.DataEntry](#pb.SendOptions.DataEntry)
+    - [SetContainersStatusOptions](#pb.SetContainersStatusOptions)
     - [SetNodeOptions](#pb.SetNodeOptions)
     - [SetNodeOptions.DeltaCpuEntry](#pb.SetNodeOptions.DeltaCpuEntry)
     - [SetNodeOptions.DeltaNumaMemoryEntry](#pb.SetNodeOptions.DeltaNumaMemoryEntry)
@@ -462,7 +466,7 @@
 | publish | [Container.PublishEntry](#pb.Container.PublishEntry) | repeated |  |
 | image | [string](#string) |  |  |
 | storage | [int64](#int64) |  |  |
-| status_data | [bytes](#bytes) |  |  |
+| status | [ContainerStatus](#pb.ContainerStatus) |  |  |
 
 
 
@@ -517,25 +521,6 @@
 
 
 
-<a name="pb.ContainerDeployedOptions"></a>
-
-### ContainerDeployedOptions
-
-
-
-| Field | Type | Label | Description |
-| ----- | ---- | ----- | ----------- |
-| id | [string](#string) |  |  |
-| appname | [string](#string) |  |  |
-| entrypoint | [string](#string) |  |  |
-| nodename | [string](#string) |  |  |
-| data | [bytes](#bytes) |  |  |
-
-
-
-
-
-
 <a name="pb.ContainerID"></a>
 
 ### ContainerID
@@ -566,6 +551,95 @@
 
 
 
+<a name="pb.ContainerStatus"></a>
+
+### ContainerStatus
+
+
+
+| Field | Type | Label | Description |
+| ----- | ---- | ----- | ----------- |
+| id | [string](#string) |  |  |
+| running | [bool](#bool) |  |  |
+| healthy | [bool](#bool) |  |  |
+| networks | [ContainerStatus.NetworksEntry](#pb.ContainerStatus.NetworksEntry) | repeated |  |
+| extension | [bytes](#bytes) |  |  |
+| ttl | [int64](#int64) |  |  |
+
+
+
+
+
+
+<a name="pb.ContainerStatus.NetworksEntry"></a>
+
+### ContainerStatus.NetworksEntry
+
+
+
+| Field | Type | Label | Description |
+| ----- | ---- | ----- | ----------- |
+| key | [string](#string) |  |  |
+| value | [string](#string) |  |  |
+
+
+
+
+
+
+<a name="pb.ContainerStatusStreamMessage"></a>
+
+### ContainerStatusStreamMessage
+
+
+
+| Field | Type | Label | Description |
+| ----- | ---- | ----- | ----------- |
+| id | [string](#string) |  |  |
+| container | [Container](#pb.Container) |  |  |
+| status | [ContainerStatus](#pb.ContainerStatus) |  |  |
+| error | [string](#string) |  |  |
+| delete | [bool](#bool) |  |  |
+
+
+
+
+
+
+<a name="pb.ContainerStatusStreamOptions"></a>
+
+### ContainerStatusStreamOptions
+
+
+
+| Field | Type | Label | Description |
+| ----- | ---- | ----- | ----------- |
+| appname | [string](#string) |  |  |
+| entrypoint | [string](#string) |  |  |
+| nodename | [string](#string) |  |  |
+| labels | [ContainerStatusStreamOptions.LabelsEntry](#pb.ContainerStatusStreamOptions.LabelsEntry) | repeated |  |
+
+
+
+
+
+
+<a name="pb.ContainerStatusStreamOptions.LabelsEntry"></a>
+
+### ContainerStatusStreamOptions.LabelsEntry
+
+
+
+| Field | Type | Label | Description |
+| ----- | ---- | ----- | ----------- |
+| key | [string](#string) |  |  |
+| value | [string](#string) |  |  |
+
+
+
+
+
+
 <a name="pb.Containers"></a>
 
 ### Containers
@@ -575,6 +649,21 @@
 | Field | Type | Label | Description |
 | ----- | ---- | ----- | ----------- |
 | containers | [Container](#pb.Container) | repeated |  |
+
+
+
+
+
+
+<a name="pb.ContainersStatus"></a>
+
+### ContainersStatus
+
+
+
+| Field | Type | Label | Description |
+| ----- | ---- | ----- | ----------- |
+| status | [ContainerStatus](#pb.ContainerStatus) | repeated |  |
 
 
 
@@ -840,43 +929,6 @@
 | ----- | ---- | ----- | ----------- |
 | key | [string](#string) |  |  |
 | value | [string](#string) |  |  |
-
-
-
-
-
-
-<a name="pb.DeployStatusMessage"></a>
-
-### DeployStatusMessage
-
-
-
-| Field | Type | Label | Description |
-| ----- | ---- | ----- | ----------- |
-| action | [string](#string) |  |  |
-| appname | [string](#string) |  |  |
-| entrypoint | [string](#string) |  |  |
-| nodename | [string](#string) |  |  |
-| id | [string](#string) |  |  |
-| data | [bytes](#bytes) |  |  |
-
-
-
-
-
-
-<a name="pb.DeployStatusOptions"></a>
-
-### DeployStatusOptions
-
-
-
-| Field | Type | Label | Description |
-| ----- | ---- | ----- | ----------- |
-| appname | [string](#string) |  |  |
-| entrypoint | [string](#string) |  |  |
-| nodename | [string](#string) |  |  |
 
 
 
@@ -1775,6 +1827,21 @@
 
 
 
+<a name="pb.SetContainersStatusOptions"></a>
+
+### SetContainersStatusOptions
+
+
+
+| Field | Type | Label | Description |
+| ----- | ---- | ----- | ----------- |
+| status | [ContainerStatus](#pb.ContainerStatus) | repeated |  |
+
+
+
+
+
+
 <a name="pb.SetNodeOptions"></a>
 
 ### SetNodeOptions
@@ -1875,39 +1942,40 @@
 
 | Method Name | Request Type | Response Type | Description |
 | ----------- | ------------ | ------------- | ------------|
+| ListNetworks | [ListNetworkOptions](#pb.ListNetworkOptions) | [Networks](#pb.Networks) |  |
 | ListPods | [Empty](#pb.Empty) | [Pods](#pb.Pods) |  |
 | AddPod | [AddPodOptions](#pb.AddPodOptions) | [Pod](#pb.Pod) |  |
 | RemovePod | [RemovePodOptions](#pb.RemovePodOptions) | [Empty](#pb.Empty) |  |
 | GetPod | [GetPodOptions](#pb.GetPodOptions) | [Pod](#pb.Pod) |  |
 | GetPodResource | [GetPodOptions](#pb.GetPodOptions) | [PodResource](#pb.PodResource) |  |
+| ListPodNodes | [ListNodesOptions](#pb.ListNodesOptions) | [Nodes](#pb.Nodes) |  |
 | AddNode | [AddNodeOptions](#pb.AddNodeOptions) | [Node](#pb.Node) |  |
 | RemoveNode | [RemoveNodeOptions](#pb.RemoveNodeOptions) | [Empty](#pb.Empty) |  |
 | SetNode | [SetNodeOptions](#pb.SetNodeOptions) | [Node](#pb.Node) |  |
 | GetNode | [GetNodeOptions](#pb.GetNodeOptions) | [Node](#pb.Node) |  |
 | GetNodeResource | [GetNodeOptions](#pb.GetNodeOptions) | [NodeResource](#pb.NodeResource) |  |
+| GetNodeByName | [GetNodeOptions](#pb.GetNodeOptions) | [Node](#pb.Node) |  |
 | GetContainer | [ContainerID](#pb.ContainerID) | [Container](#pb.Container) |  |
 | GetContainers | [ContainerIDs](#pb.ContainerIDs) | [Containers](#pb.Containers) |  |
-| GetNodeByName | [GetNodeOptions](#pb.GetNodeOptions) | [Node](#pb.Node) |  |
-| ListPodNodes | [ListNodesOptions](#pb.ListNodesOptions) | [Nodes](#pb.Nodes) |  |
-| ListNetworks | [ListNetworkOptions](#pb.ListNetworkOptions) | [Networks](#pb.Networks) |  |
-| ListNodeContainers | [GetNodeOptions](#pb.GetNodeOptions) | [Containers](#pb.Containers) |  |
 | ListContainers | [ListContainersOptions](#pb.ListContainersOptions) | [Container](#pb.Container) stream |  |
-| ContainerDeployed | [ContainerDeployedOptions](#pb.ContainerDeployedOptions) | [Empty](#pb.Empty) |  |
+| ListNodeContainers | [GetNodeOptions](#pb.GetNodeOptions) | [Containers](#pb.Containers) |  |
+| GetContainersStatus | [ContainerIDs](#pb.ContainerIDs) | [ContainersStatus](#pb.ContainersStatus) |  |
+| SetContainersStatus | [SetContainersStatusOptions](#pb.SetContainersStatusOptions) | [ContainersStatus](#pb.ContainersStatus) |  |
+| ContainerStatusStream | [ContainerStatusStreamOptions](#pb.ContainerStatusStreamOptions) | [ContainerStatusStreamMessage](#pb.ContainerStatusStreamMessage) stream |  |
 | Copy | [CopyOptions](#pb.CopyOptions) | [CopyMessage](#pb.CopyMessage) stream |  |
 | Send | [SendOptions](#pb.SendOptions) | [SendMessage](#pb.SendMessage) stream |  |
 | BuildImage | [BuildImageOptions](#pb.BuildImageOptions) | [BuildImageMessage](#pb.BuildImageMessage) stream |  |
 | CacheImage | [CacheImageOptions](#pb.CacheImageOptions) | [CacheImageMessage](#pb.CacheImageMessage) stream |  |
 | RemoveImage | [RemoveImageOptions](#pb.RemoveImageOptions) | [RemoveImageMessage](#pb.RemoveImageMessage) stream |  |
-| DeployStatus | [DeployStatusOptions](#pb.DeployStatusOptions) | [DeployStatusMessage](#pb.DeployStatusMessage) stream |  |
-| RunAndWait | [RunAndWaitOptions](#pb.RunAndWaitOptions) stream | [AttachContainerMessage](#pb.AttachContainerMessage) stream |  |
 | CreateContainer | [DeployOptions](#pb.DeployOptions) | [CreateContainerMessage](#pb.CreateContainerMessage) stream |  |
 | ReplaceContainer | [ReplaceOptions](#pb.ReplaceOptions) | [ReplaceContainerMessage](#pb.ReplaceContainerMessage) stream |  |
 | RemoveContainer | [RemoveContainerOptions](#pb.RemoveContainerOptions) | [RemoveContainerMessage](#pb.RemoveContainerMessage) stream |  |
 | DissociateContainer | [DissociateContainerOptions](#pb.DissociateContainerOptions) | [DissociateContainerMessage](#pb.DissociateContainerMessage) stream |  |
 | ControlContainer | [ControlContainerOptions](#pb.ControlContainerOptions) | [ControlContainerMessage](#pb.ControlContainerMessage) stream |  |
-| ExecuteContainer | [ExecuteContainerOptions](#pb.ExecuteContainerOptions) stream | [AttachContainerMessage](#pb.AttachContainerMessage) stream |  |
 | ReallocResource | [ReallocOptions](#pb.ReallocOptions) | [ReallocResourceMessage](#pb.ReallocResourceMessage) stream |  |
 | LogStream | [ContainerID](#pb.ContainerID) | [LogStreamMessage](#pb.LogStreamMessage) stream |  |
+| RunAndWait | [RunAndWaitOptions](#pb.RunAndWaitOptions) stream | [AttachContainerMessage](#pb.AttachContainerMessage) stream |  |
+| ExecuteContainer | [ExecuteContainerOptions](#pb.ExecuteContainerOptions) stream | [AttachContainerMessage](#pb.AttachContainerMessage) stream |  |
 
  
 
@@ -1932,4 +2000,3 @@
 | <a name="bool" /> bool |  | bool | boolean | boolean |
 | <a name="string" /> string | A string must always contain UTF-8 encoded or 7-bit ASCII text. | string | String | str/unicode |
 | <a name="bytes" /> bytes | May contain any arbitrary sequence of bytes. | string | ByteString | str |
-
