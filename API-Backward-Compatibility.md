@@ -2,6 +2,10 @@ Before version 19.07.01, Eru does not guarantee backward compatibility. After th
 
 You can [visit](https://github.com/projecteru2/core/blob/master/VERSION) here to check version.
 
+### 19.11.09
+
+no more `GetNodeByName` API, refactor all node APIs.
+
 ### 19.11.01
 
 no more `ContainerDeployed` API, refactor all status APIs.
